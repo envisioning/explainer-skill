@@ -12,6 +12,8 @@ document.documentElement.classList.toggle('light',LIGHT);
 document.documentElement.classList.toggle('flat',KP.get('flat')==='1');
 /* ?text=0: the host page shows the headline and caption as its own text. */
 document.documentElement.classList.toggle('notext',KP.get('text')==='0');
+/* ?labels=0: the drawing alone, for a host too narrow to read its labels. */
+document.documentElement.classList.toggle('nolabels',KP.get('labels')==='0');
 /* The frame's colour scheme must match the page's, or the browser paints an opaque ground behind the rounded corners. */
 document.documentElement.style.colorScheme=LIGHT?'light':'dark';document.documentElement.style.setProperty('--ac',L);
 /* SPEED scales every motion. 0.6 = the house pace. */

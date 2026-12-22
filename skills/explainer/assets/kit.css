@@ -21,3 +21,4 @@ html.light .g{stroke-opacity:.1}
 html.flat .p{background:none;border-radius:0;padding:0 0 14px}html.flat .cy{right:0;bottom:0}html.flat .k{display:none}html.flat h3{margin-top:0}
 
 html.notext h3,html.notext .cap{display:none}
+html.nolabels svg.x text{display:none}
