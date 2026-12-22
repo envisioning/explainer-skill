@@ -1,0 +1,23 @@
+{
+  "name": "envisioning-explainer",
+  "description": "Animated explainers from Envisioning.",
+  "owner": {
+    "name": "Envisioning",
+    "url": "https://www.envisioning.com"
+  },
+  "plugins": [
+    {
+      "name": "envisioning-explainer",
+      "source": "./",
+      "description": "Draw short animated explainers of how a technology works, with a drawing kit, a rule check and a grading rubric.",
+      "category": "design",
+      "tags": [
+        "explainer",
+        "animation",
+        "svg",
+        "diagram",
+        "technology"
+      ]
+    }
+  ]
+}

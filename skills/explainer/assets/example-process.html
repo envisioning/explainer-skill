@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quantum Random Number Generators · explainer</title><link rel="stylesheet" href="kit.css"></head>
+<body><main class="p"><div class="k">Quantum Random Number Generators</div><h3>A quantum event, such as which way a photon goes, decides each random bit.</h3><p class="cap">The outcome cannot be forecast, even in theory, so the numbers can be certified using quantum principles.</p><svg class="x" id="x" viewBox="0 0 680 250" aria-hidden="true"></svg></main>
+<script src="kit.js"></script>
+<script>
+{const s=document.getElementById('x');grid(s,680,250);
+ const line=(x1,y1,x2,y2,c)=>el(s,'line',{class:c||'h',x1,y1,x2,y2});
+ const wire=points=>el(s,'polyline',{class:'h',points,fill:'none'});
+ const text=(x,y,v,c)=>el(s,'text',{x,y,class:c||''},v);
+ const dot=(cx,cy)=>el(s,'circle',{cx,cy,r:2,fill:W});
+
+ /* the chip, cut open */
+ el(s,'rect',{class:'h',x:20,y:20,width:420,height:200,rx:4});
+ text(340,40,'Chip, cut open');
+
+ /* light paths */
+ line(80,140,300,140);line(220,140,220,60);
+
+ /* one wire per detector, clear of the light, joined before the register */
+ wire('240,60 420,60 420,140 480,140');
+ wire('320,160 320,180 420,180 420,140');
+
+ /* source, half mirror, two detectors */
+ el(s,'rect',{class:'h',x:40,y:120,width:40,height:40,rx:4});
+ line(200,160,240,120,'hf');
+ const d0=el(s,'rect',{class:'hf',x:200,y:40,width:40,height:20,fill:W,'fill-opacity':.06});
+ const d1=el(s,'rect',{class:'hf',x:300,y:120,width:20,height:40,fill:W,'fill-opacity':.06});
+
+ text(40,100,'Photon source');
+ line(200,160,200,180);dot(200,160);text(120,200,'Half mirror: 50/50 split');
+ line(200,40,180,40);dot(200,40);text(100,40,'Detector 0');
+ line(320,120,340,100);dot(320,120);text(340,100,'Detector 1');
+
+ /* output register: two rows of four cells */
+ const N=8,cells=[];
+ text(480,80,'Random bits','w');
+ for(let i=0;i<N;i++){const cx=480+(i%4)*40,cy=100+Math.floor(i/4)*40;
+  el(s,'rect',{class:'h',x:cx,y:cy,width:40,height:40,fill:'none'});
+  cells.push(el(s,'text',{x:cx+20,y:cy+20,'text-anchor':'middle','dominant-baseline':'central',class:'w'},''));}
+ text(480,200,'One photon, one bit');
+
+ const ph=atom(s,0,0,3);
+ const roll=()=>Array.from({length:N},()=>Math.random()<.5?0:1);
+ let bits=roll(),round=0;
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const P=54;
+ const lamp=(d,on)=>{d.setAttribute('fill',on?L:W);d.setAttribute('fill-opacity',on?1:.06);d.style.stroke=on?L:'';};
+ /* one cycle: 8 photons of 54 units; k runs 0 to 432 over 15 seconds */
+ cycle(540);
+ loop(t=>{const n=Math.floor(t/540);
+  if(n!==round){round=n;bits=roll();}
+  const k=still?431:(t%540)*.8,i=Math.floor(k/P),p=k-i*P,b=bits[i];
+  let x=80+140*Math.min(1,p/24),y=140;
+  if(p>24){const q=Math.min(1,(p-24)/16);
+   if(b){x=220+80*q;}else{x=220;y=140-80*q;}}
+  ph.setAttribute('transform',`translate(${x},${y})`);
+  ph.setAttribute('opacity',still?0:p<40?1:Math.max(0,(48-p)/8));
+  const hit=still||p>=40;
+  lamp(d0,hit&&!b);
+  lamp(d1,hit&&!!b);
+  cells.forEach((c,j)=>{c.textContent=j<i||(j===i&&hit)?bits[j]:'';});});}
+</script></body></html>

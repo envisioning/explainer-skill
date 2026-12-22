@@ -1,0 +1,22 @@
+{
+  "name": "envisioning-explainer",
+  "displayName": "Envisioning Explainer",
+  "version": "0.1.0",
+  "description": "Draw short animated explainers of how a technology works, with a drawing kit, a rule check and a grading rubric.",
+  "author": {
+    "name": "Envisioning",
+    "url": "https://www.envisioning.com"
+  },
+  "homepage": "https://www.envisioning.com/research/method/explainers",
+  "repository": "https://github.com/envisioning/explainer-skill",
+  "license": "MIT",
+  "keywords": [
+    "explainer",
+    "animation",
+    "svg",
+    "diagram",
+    "how it works",
+    "technology"
+  ],
+  "icon": ".claude-plugin/icon.png"
+}

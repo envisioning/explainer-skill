@@ -1,0 +1,22 @@
+/* Envisioning explainer kit: https://github.com/envisioning/explainer-skill */
+html{--ac:#D6F249;--ink:#f2f5f9;--mut:#8a8d9c;--cap:#c0c3d1;--b1:#2d2e38;--b2:#25262e;--b3:#1e1f27}
+html.light{--ink:#1c1d24;--mut:#6b6e7c;--cap:#4a4d5a;--b1:#f7f8fa;--b2:#eef0f3;--b3:#e6e8ec}
+html,body{margin:0;overflow:hidden;background:transparent;-webkit-user-select:none;user-select:none}
+.p{position:relative;background:radial-gradient(120% 90% at 70% 40%,var(--b1) 0%,var(--b2) 55%,var(--b3) 100%);border-radius:14px;padding:22px 22px 16px;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,sans-serif;overflow:hidden;box-sizing:border-box}
+.k{font:500 10.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ac);letter-spacing:.14em;text-transform:uppercase}
+h3{margin:8px 0 6px;font-size:24px;font-weight:300;line-height:1.2;letter-spacing:-.01em;max-width:580px}
+
+.cap{font-weight:300;font-size:13px;line-height:1.45;color:var(--cap);margin:0 0 6px;max-width:580px}
+svg.x{width:100%;height:auto;display:block}
+svg.x text{font:400 9.5px ui-monospace,SFMono-Regular,Menlo,monospace;fill:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+svg.x text.w{fill:var(--ink)}svg.x text.l{fill:var(--ac)}
+.g{stroke:var(--ink);stroke-opacity:.06;stroke-width:1}
+.h{stroke:var(--ink);stroke-opacity:.35;stroke-width:1;fill:none}
+.hf{stroke:var(--ink);stroke-opacity:.13;stroke-width:1;fill:none}
+.lm{stroke:var(--ac);stroke-width:1.25;fill:none}
+@media (max-width:480px){.p{padding:16px}h3{font-size:20px}}
+.cy{position:absolute;right:8px;bottom:4px;width:12px;height:12px}.cy svg{display:block}.cyt{fill:none;stroke:var(--ink);stroke-opacity:.15;stroke-width:1.5}.cya{fill:none;stroke:var(--ink);stroke-opacity:.6;stroke-width:1.5;stroke-linecap:round}
+html.light .g{stroke-opacity:.1}
+html.flat .p{background:none;border-radius:0;padding:0 0 14px}html.flat .cy{right:0;bottom:0}html.flat .k{display:none}html.flat h3{margin-top:0}
+
+html.notext h3,html.notext .cap{display:none}
