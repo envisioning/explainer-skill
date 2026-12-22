@@ -23,7 +23,15 @@ const R=(a,b)=>a+Math.random()*(b-a);
 const grid=(s,w,h)=>{const id='gf'+Math.random().toString(36).slice(2,7);const d=el(s,'defs',{});
  const rg=el(d,'radialGradient',{id:id+'r',cx:'50%',cy:'50%',r:'60%'});el(rg,'stop',{offset:'0','stop-color':'#fff','stop-opacity':1});el(rg,'stop',{offset:'.55','stop-color':'#fff','stop-opacity':.6});el(rg,'stop',{offset:'1','stop-color':'#fff','stop-opacity':0});
  const m=el(d,'mask',{id:id,maskUnits:'userSpaceOnUse',x:0,y:0,width:w,height:h});el(m,'rect',{x:0,y:0,width:w,height:h,fill:`url(#${id}r)`});
- const g=el(s,'g',{mask:`url(#${id})`});for(let x=0;x<=w;x+=20)el(g,'line',{class:'g',x1:x,y1:0,x2:x,y2:h});for(let y=0;y<=h;y+=20)el(g,'line',{class:'g',x1:0,y1:y,x2:w,y2:y});return g};
+ const g=el(s,'g',{mask:`url(#${id})`});for(let x=0;x<=w;x+=20)el(g,'line',{class:'g',x1:x,y1:0,x2:x,y2:h});for(let y=0;y<=h;y+=20)el(g,'line',{class:'g',x1:0,y1:y,x2:w,y2:y});queueMicrotask(()=>calm(s,m,w*h));return g};
+/* Outlined boxes let the grid through at half strength. The grid's mask does it, so no box needs a ground colour and nothing drawn earlier is veiled. A box that moves takes its patch along; boxes in a moved group and frames around most of the drawing are left alone. */
+const calm=(s,m,area)=>{for(const r of s.querySelectorAll('rect.h,rect.hf')){if(r.closest('defs')||+r.getAttribute('width')*+r.getAttribute('height')>area*.4)continue;
+ let p=r.parentNode;while(p!==s&&!p.hasAttribute('transform'))p=p.parentNode;if(p!==s)continue;
+ const c=el(m,'rect',{fill:'#000','fill-opacity':.5}),A=['x','y','width','height','rx','ry','transform','opacity'],sync=()=>{for(const a of A){const v=r.getAttribute(a);v==null?c.removeAttribute(a):c.setAttribute(a,v)}};
+ sync();new MutationObserver(sync).observe(r,{attributes:true,attributeFilter:A})}};
+/* station(p,x,y,w,h): a box where work happens. Call the result with 0..1 while the subject is inside (edge, light fill and a line that fills along the foot), and with null when it is idle. */
+const station=(p,x,y,w,h)=>{const b=el(p,'rect',{class:'h',x,y,width:w,height:h,rx:4}),f=el(p,'path',{class:'lm',opacity:0});
+ return k=>{const on=k!=null;b.classList.toggle('busy',on);f.setAttribute('opacity',on?1:0);if(on)f.setAttribute('d',`M${x+10} ${y+h-6}H${x+10+(w-20)*Math.max(0,Math.min(1,k))}`)}};
 const atom=(p,x,y,r=3,c=L)=>{const g=el(p,'g',{transform:`translate(${x},${y})`});el(g,'circle',{r:r*3,fill:c,opacity:.13});el(g,'circle',{r:r*1.8,fill:c,opacity:.22});el(g,'circle',{r,fill:c});return g};
 const tag=(p,x,y,lx,ly,t,c='')=>{el(p,'path',{class:'h',d:`M${x} ${y}L${lx} ${ly}`});el(p,'circle',{cx:x,cy:y,r:1.8,fill:W});el(p,'text',{x:lx+(lx>x?4:-4),y:ly+3,'text-anchor':lx>x?'start':'end',class:c},t)};
 const hex=(x,y,r)=>[...Array(6)].map((_,i)=>`${x+r*Math.cos(Math.PI/3*i+Math.PI/6)},${y+r*Math.sin(Math.PI/3*i+Math.PI/6)}`).join(' ');

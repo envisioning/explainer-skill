@@ -13,6 +13,7 @@ svg.x text.w{fill:var(--ink)}svg.x text.l{fill:var(--ac)}
 .g{stroke:var(--ink);stroke-opacity:.06;stroke-width:1}
 .h{stroke:var(--ink);stroke-opacity:.35;stroke-width:1;fill:none}
 .hf{stroke:var(--ink);stroke-opacity:.13;stroke-width:1;fill:none}
+.h.busy{stroke:var(--ac);stroke-opacity:1;fill:var(--ac);fill-opacity:.1}
 .lm{stroke:var(--ac);stroke-width:1.25;fill:none}
 @media (max-width:480px){.p{padding:16px}h3{font-size:20px}}
 .cy{position:absolute;right:8px;bottom:4px;width:12px;height:12px}.cy svg{display:block}.cyt{fill:none;stroke:var(--ink);stroke-opacity:.15;stroke-width:1.5}.cya{fill:none;stroke:var(--ink);stroke-opacity:.6;stroke-width:1.5;stroke-linecap:round}
