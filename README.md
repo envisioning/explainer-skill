@@ -18,8 +18,8 @@ The kit's default accent is our lime. Pass `?accent=` with your own colour, and 
 In a Claude Code session, run:
 
 ```
-/plugin marketplace add envisioning/explainer-skill
-/plugin install envisioning-explainer@envisioning-explainer
+/plugin marketplace add envisioning/skills
+/plugin install envisioning-explainer@envisioning
 ```
 
 Then ask for an explainer of something, with a text it can draw the facts from.
